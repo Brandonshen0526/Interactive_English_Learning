@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>Interactive English Learning</title>
+<style>
+  body { font-family: Arial, sans-serif; background-color: #f9f9f9; margin: 20px; }
+  h1 { color: #3A8DFF; text-align: center; }
+  .word-card { background: #fff; padding: 15px; margin: 10px 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .example { color: #555; margin-top: 5px; }
+  button { background-color: #FFD166; border: none; padding: 8px 14px; cursor: pointer; border-radius: 6px; margin: 5px; }
+  #progress-container { width: 100%; background-color: #ddd; border-radius: 8px; margin-top: 20px; }
+  #progress-bar { width: 0%; height: 20px; background-color: #3A8DFF; border-radius: 8px; text-align: center; color: white; font-weight: bold; }
+  #reset-btn { background-color: #E63946; color: white; margin-top: 10px; padding: 8px 16px; border-radius: 6px; }
+  #ai-response { margin-top: 20px; padding: 10px; background: #e8f4ff; border-radius: 6px; }
+</style>
+<script>
+let totalTasks = 10; // 單字數量
+let completedTasks = 0;
+
+window.onload = function() {
+  if(localStorage.getItem('completedTasks')) {
+    completedTasks = parseInt(localStorage.getItem('completedTasks'));
+    updateProgress();
+  }
+}
+
+function markComplete(word) {
+  completedTasks++;
+  localStorage.setItem('completedTasks', completedTasks);
+  updateProgress();
+  document.getElementById('ai-response').innerText = 'AI: Great! You practiced "' + word + '". Keep going!';
+}
+
+function updateProgress() {
+  let percent = Math.min((completedTasks / totalTasks) * 100, 100);
+  document.getElementById('progress-bar').style.width = percent + '%';
+  document.getElementById('progress-bar').innerText = Math.round(percent) + '%';
+}
+
+function resetProgress() {
+  completedTasks = 0;
+  localStorage.setItem('completedTasks', completedTasks);
+  updateProgress();
+  document.getElementById('ai-response').innerText = '';
+}
+
+// 模擬 API 呼叫（未串接真實 AI）
+function askAI(question) {
+  document.getElementById('ai-response').innerText = 'AI 回應（模擬）：' + question + ' → Try saying it aloud!';
+}
+</script>
+</head>
+<body>
+<h1>Interactive English Learning</h1>
+<div id='progress-container'>
+  <div id='progress-bar'>0%</div>
+</div>
+<button id='reset-btn' onclick='resetProgress()'>Reset Progress</button>
+
+<h2>Travel Vocabulary</h2>
+<div class='word-card'><strong>travel [ˈtrævəl]</strong><div class='example'>I love to travel to new countries every year.</div><button onclick="markComplete('travel')">Practice</button></div>
+<div class='word-card'><strong>journey [ˈdʒɜːrni]</strong><div class='example'>The journey to the mountains took three hours.</div><button onclick="markComplete('journey')">Practice</button></div>
+<div class='word-card'><strong>destination [ˌdestɪˈneɪʃən]</strong><div class='example'>Paris is a popular destination for tourists.</div><button onclick="markComplete('destination')">Practice</button></div>
+<div class='word-card'><strong>adventure [ədˈventʃər]</strong><div class='example'>We went on an exciting adventure in the jungle.</div><button onclick="markComplete('adventure')">Practice</button></div>
+<div class='word-card'><strong>explore [ɪkˈsplɔːr]</strong><div class='example'>I want to explore the old city this weekend.</div><button onclick="markComplete('explore')">Practice</button></div>
+<div class='word-card'><strong>sightseeing [ˈsaɪtsiːɪŋ]</strong><div class='example'>We spent the day sightseeing around the city.</div><button onclick="markComplete('sightseeing')">Practice</button></div>
+<div class='word-card'><strong>itinerary [aɪˈtɪnəreri]</strong><div class='example'>The travel agent gave us a detailed itinerary.</div><button onclick="markComplete('itinerary')">Practice</button></div>
+<div class='word-card'><strong>accommodation [əˌkɑːməˈdeɪʃən]</strong><div class='example'>We booked our accommodation near the beach.</div><button onclick="markComplete('accommodation')">Practice</button></div>
+<div class='word-card'><strong>passport [ˈpæspɔːrt]</strong><div class='example'>Don’t forget to bring your passport to the airport.</div><button onclick="markComplete('passport')">Practice</button></div>
+<div class='word-card'><strong>souvenir [ˌsuːvəˈnɪr]</strong><div class='example'>I bought a small souvenir from the local market.</div><button onclick="markComplete('souvenir')">Practice</button></div>
+
+<h3>Ask AI</h3>
+<input type='text' id='question' placeholder='Type your question...' style='width:70%; padding:8px;'>
+<button onclick="askAI(document.getElementById('question').value)">Ask AI</button>
+<div id='ai-response'></div>
+
+</body>
+</html>
